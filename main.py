@@ -3,23 +3,24 @@
 
 Writes the front page for Thursday 3 December 2026 to /output/entry.png.
 
-The image itself is drawn by draw.py (Pillow, run by the author while
-building the entry) and held in this repository as entry.png. This program
-only copies those exact bytes to the output directory, so both runs of the
-grader write the same bytes. Standard library only, no network.
+The page itself is painted by draw.py (Pillow, run by the author while
+the entry was built) and stored in this repository as entry.png. This
+program only copies those exact bytes into the output directory, so the
+grader's two runs write identical bytes. Standard library only, and it
+never touches the network.
 """
 
 import os
 import shutil
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
+BASE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(BASE, "entry.png")
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(SRC, os.path.join(out_dir, "entry.png"))
+    target = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target, exist_ok=True)
+    shutil.copyfile(SOURCE, os.path.join(target, "entry.png"))
 
 
 if __name__ == "__main__":
